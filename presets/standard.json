@@ -1,0 +1,9 @@
+{
+  "minecraft": {
+    "renderDistance": 16,
+    "simulationDistance": 12,
+    "maxFps": 120,
+    "enableVsync": false
+  },
+  "shipWakes": true
+}
