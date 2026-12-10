@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Hydromechanics: skip physics rule for unregistered Copycat Catwalk"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "copycats",
+        "path": "physics_block_properties/copycat_catwalk[.]json"
+      }
+    ]
+  }
+}

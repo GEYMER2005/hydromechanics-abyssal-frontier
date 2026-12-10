@@ -1,1 +1,14 @@
-{"pack":{"pack_format":48,"description":"Hydromechanics 1.21.1 data fixes"},"filter":{"block":[{"namespace":"blueprint","path":"data_maps/dimension/modded_biome_slice_sizes[.]json"}]}}
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Hydromechanics 1.21.1 data fixes"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "blueprint",
+        "path": "data_maps/dimension/modded_biome_slice_sizes[.]json"
+      }
+    ]
+  }
+}
