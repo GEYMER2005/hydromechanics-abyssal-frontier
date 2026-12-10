@@ -1,6 +1,11 @@
 # Hydromechanics — Abyssal Frontier
 
-Сборка Minecraft Java про реки, подлодки и машины Create на базе [The Modern Colony 3.0.1](https://www.curseforge.com/minecraft/modpacks/the-modern-colony/files/9656920).
+Сборка Minecraft Java про реки, подлодки и машины Create на базе The Modern Colony 3.0.1.
+
+## Оригинальная сборка
+
+- [The Modern Colony на CurseForge](https://www.curseforge.com/minecraft/modpacks/the-modern-colony) — страница авторов с описанием и всеми версиями оригинальной сборки.
+- [Скачать оригинальную The Modern Colony 3.0.1](https://www.curseforge.com/minecraft/modpacks/the-modern-colony/files/9656920) — версия, на которой основана Hydromechanics.
 
 | Компонент | Версия |
 |---|---|

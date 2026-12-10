@@ -1,6 +1,6 @@
 # Выделенный сервер
 
-1. Соберите серверный каталог из установленной базы CurseForge 3.0.1.
+1. Соберите серверный каталог из установленной [оригинальной The Modern Colony 3.0.1](https://www.curseforge.com/minecraft/modpacks/the-modern-colony/files/9656920).
 
    ```powershell
    .\Build-Pack.ps1 -BaseDirectory "C:\Games\The Modern Colony" -Destination "C:\Games\HydroServer" -Side server
