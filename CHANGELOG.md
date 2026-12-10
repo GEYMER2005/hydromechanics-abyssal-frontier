@@ -1,5 +1,10 @@
 # Изменения
 
+## Клиент и сервер 1.1.1
+
+- Исправлены адреса скачивания Create Aeronautics Impact и JEI QuickCraft. Контрольные суммы и состав модов совпадают с 1.1.0.
+- Серверный датапак исключает пример Blueprint с отсутствующим измерением `modid:example`. Для серверов с отключённым Copycat Catwalk добавлен отдельный опциональный датапак.
+
 ## Клиент 1.1.0
 
 - База The Modern Colony 3.0.1. Добавлены Dynamic Waters 14.1.0, Streams Reflowing 2.17.5, Flowing Fluids 1.0.8, Create Aeronautics Impact 1.10.0 и Pipes ’n Physics 3.2.1.
