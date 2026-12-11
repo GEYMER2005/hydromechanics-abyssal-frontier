@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory)][string]$Destination,
     [ValidateSet('client', 'server')][string]$Side = 'client',
     [ValidateSet('standard', 'low')][string]$Preset = 'standard',
-    [string[]]$CacheDirectory = @()
+    [string[]]$CacheDirectory = @(),
+    [string]$JavaExecutable = 'java'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,6 +14,14 @@ $base = (Get-Item -LiteralPath $BaseDirectory).FullName
 $destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 if ($Preset -eq 'low' -and $Side -ne 'client') { throw 'The low preset applies only to the client.' }
 if (Test-Path -LiteralPath $destinationPath) { throw 'Use a new destination directory.' }
+if ($Side -eq 'client') {
+    $java = Get-Command $JavaExecutable -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $java) { throw 'The client builder needs JDK 21. Set -JavaExecutable to its java.exe if Java is not on PATH.' }
+    $javaModules = & $java.Source --list-modules
+    if ($LASTEXITCODE -ne 0 -or -not ($javaModules -match '^jdk\.compiler@21(?:\.|$)')) {
+        throw 'The client builder needs Java 21 with the jdk.compiler module. Set -JavaExecutable to a JDK 21 java.exe.'
+    }
+}
 foreach ($directory in 'mods', 'config', 'defaultconfigs', 'kubejs') {
     if (-not (Test-Path -LiteralPath (Join-Path $base $directory) -PathType Container)) {
         throw "The installed The Modern Colony 3.0.1 profile must contain $directory."
@@ -61,6 +70,23 @@ try {
         Copy-Item -LiteralPath (Join-Path $overrides $name) -Destination $config -Force
     }
     if ($Side -eq 'client') {
+        $asm = Join-Path $staging 'asm-9.8.jar'
+        $asmUrl = 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.8/asm-9.8.jar'
+        Invoke-WebRequest -UseBasicParsing -Uri $asmUrl -OutFile $asm
+        $asmSha256 = '876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051'
+        if ((Get-FileHash -LiteralPath $asm -Algorithm SHA256).Hash -ne $asmSha256) {
+            throw 'Hash mismatch: ASM 9.8'
+        }
+        $original = Join-Path $modDirectory 'Reoreganized%201.21.1-4.4.1.jar'
+        $patched = Join-Path $staging 'Reoreganized-patched.jar'
+        $patcher = Join-Path $PSScriptRoot 'tools/ReoreganizedPonderFix.java'
+        & $java.Source '-cp' $asm $patcher $original $patched
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $patched -PathType Leaf)) {
+            throw 'Failed to apply the Reoreganized Ponder fix.'
+        }
+        Copy-Item -LiteralPath $patched -Destination $original -Force
+        Remove-Item -LiteralPath @($patched, $asm)
+
         $options = Get-Content -LiteralPath (Join-Path $PSScriptRoot "presets/$Preset.json") -Raw | ConvertFrom-Json
         $lines = $options.minecraft.PSObject.Properties | ForEach-Object { "$($_.Name):$("$($_.Value)".ToLowerInvariant())" }
         [IO.File]::WriteAllLines((Join-Path $staging 'options.txt'), [string[]]$lines)
