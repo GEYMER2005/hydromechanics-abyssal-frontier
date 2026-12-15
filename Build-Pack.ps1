@@ -66,7 +66,7 @@ try {
     }
     $config = Join-Path $staging 'config'
     $overrides = Join-Path $PSScriptRoot 'overrides/config'
-    foreach ($name in 'dynamicwaters-common.toml', 'streamsreflowing.properties', 'flowing_fluids.json') {
+    foreach ($name in 'dynamicwaters-common.toml', 'streamsreflowing.properties', 'flowing_fluids.json', 'flowing_fluids_launch.json') {
         Copy-Item -LiteralPath (Join-Path $overrides $name) -Destination $config -Force
     }
     if ($Side -eq 'client') {

@@ -44,7 +44,7 @@
   "autoPerformanceUpdateRateSeconds": 10,
   "autoPerformanceMSPTargetMultiplier": 0.9,
   "autoPerformanceShowMessages": true,
-  "create_waterWheelMode": "REQUIRE_FLOW_OR_RIVER",
+  "create_waterWheelMode": "REQUIRE_FLUID",
   "create_infinitePipes": false,
   "create_waterWheelFlowMaxTickInterval": 80,
   "fluidBlacklist": [
@@ -53,5 +53,6 @@
   ],
   "defaultSeaLevelOverride": -2147483648,
   "dimensionSeaLevelOverrides": {},
-  "hideStartMessage": false
+  "hideStartMessage": false,
+  "riverFlowEnabled": true
 }
